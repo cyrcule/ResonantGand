@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resonant Grand · Listening room</title>
+<meta name="theme-color" content="#151715">
+<meta name="description" content="Listen to 18 original solo piano pieces, compare 18 physically modelled grand piano presets and download the MIDI performances.">
+<link rel="canonical" href="https://cyrcule.github.io/ResonantGand/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resonant Grand · Listening room">
+<meta property="og:description" content="18 piano pieces, 18 presets. Hear the instrument and switch sounds mid-phrase.">
+<meta property="og:url" content="https://cyrcule.github.io/ResonantGand/">
+<meta property="og:image" content="https://cyrcule.github.io/ResonantGand/assets/studio.png">
+<meta property="og:image:alt" content="Resonant Grand Studio, Concert preset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="studio">
+<header>
+  <div class="brand"><img src="assets/mark.png" width="37" height="35" alt=""><i>Resonant</i><span>GRAND</span></div>
+  <nav aria-label="Player mode"><button id="songs">Listening room</button><button id="ab">Compare presets</button></nav>
+  <div class="actions">
+    <a class="source" href="https://github.com/cyrcule/ResonantGand" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="gold" id="get" href="https://github.com/cyrcule/ResonantGand/releases/latest" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>Download<span> piano</span>
+    </a>
+  </div>
+</header>
+<section class="transport" aria-label="Playback">
+  <div class="buttons">
+    <button id="play" class="gold" aria-label="Play" title="Play or pause (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M6 3l15 9-15 9z"/></svg></button>
+    <button id="prev" aria-label="Previous" title="Previous (←)"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button id="next" aria-label="Next" title="Next (→)"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button id="repeat" aria-label="Loop" title="Repeat"><svg viewBox="0 0 24 24"><path d="M16 3l4 4-4 4M4 12V7h16M8 21l-4-4 4-4m12-1v5H4"/></svg></button>
+  </div>
+  <div class="timeline">
+    <span id="pos">0:00</span>
+    <div class="scrub">
+      <svg viewBox="0 0 1040 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs><clipPath id="progress"><rect id="paint" x="0" y="0" width="0" height="100"/></clipPath></defs>
+        <path id="wave" stroke="#747971" stroke-width="2.65"/>
+        <path id="filled" clip-path="url(#progress)" stroke="var(--gold)" stroke-width="2.65"/>
+        <rect id="cursor" x="0" y="0" width="3" height="100" fill="#faf6ed"/>
+      </svg>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+    </div>
+    <span id="dur"></span>
+  </div>
+  <div class="files"><button id="rgp" title="Download the Studio preset (.rgp)">Preset ↓</button>
+    <button id="mp3" title="Download the MP3">MP3 ↓</button><button id="midi" title="Download the MIDI">MIDI ↓</button>
+  </div>
+</section>
+<main>
+  <article>
+    <div class="hero">
+      <div class="identity"><div id="number"></div>
+        <button id="details" aria-haspopup="dialog" aria-controls="presetPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/><circle cx="7" cy="5" r="2.4"/><circle cx="17" cy="12" r="2.4"/><circle cx="7" cy="19" r="2.4"/></svg>Preset details</button></div>
+      <h1 id="title">Paper Kites</h1>
+      <div class="sub" id="sub"></div>
+      <p id="text"></p>
+      <div id="error" role="status"></div>
+    </div>
+    <div class="marks" id="marks" aria-label="Jump to a passage"></div>
+  </article>
+  <aside><div class="row"><h2 id="heading">Tracklist</h2><span id="count"></span></div><div id="list"></div></aside>
+</main>
+<section class="instrument" aria-label="MIDI performance">
+  <div class="readout">
+    <div class="meters"><span id="status">READY</span><span id="noteCount"></span></div>
+    <div class="pedals" aria-label="Pedals"><span id="ped67">Una corda</span><span id="ped66">Sostenuto</span><span id="ped64">Sustain</span></div>
+    <label class="volume">Volume <input type="range" id="vol" value="90" min="0" max="100"><output id="level" for="vol">90%</output></label>
+  </div>
+  <div id="keys" aria-hidden="true"></div>
+</section>
+<footer><span id="credit">Solo piano · Physical modelling · Stereo 48 kHz · MP3 320 kbps</span>
+<div><a href="audio/Highlights.mp3" id="highlights" target="_blank" rel="noopener">Highlights · 1:18 ↗</a>
+<a href="https://github.com/cyrcule/ResonantGand/blob/main/docs/en/physics.md" target="_blank" rel="noopener">Inside the piano ↗</a></div>
+</footer>
+<noscript>Enable JavaScript to play the piano studies and compare presets.</noscript>
+</div>
+<dialog id="presetPanel" aria-labelledby="presetName">
+  <div class="dialogHead">
+    <div><small id="group"></small><h2 id="presetName"></h2></div>
+    <button id="close" aria-label="Close preset details">×</button>
+  </div>
+  <div class="dialogBody">
+    <p id="presetDescription"></p>
+    <div id="parameters"></div>
+    <p class="import">Drag the .rgp file into Resonant Grand Studio on Windows, or choose <strong>All presets → Load preset</strong>. In a plug-in, select the matching factory preset by name.</p>
+  </div>
+  <div class="save"><button id="one" class="gold">Download preset ↓</button><button id="all">All 18 presets · ZIP ↓</button></div>
+</dialog>
+<script src="collection.js"></script>
+<script src="player.js"></script>
+</body></html>
